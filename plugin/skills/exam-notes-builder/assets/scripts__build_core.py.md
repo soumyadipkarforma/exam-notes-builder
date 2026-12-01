@@ -46,7 +46,7 @@ This is the short version of the full notes: everything here is copied from them
 \begin{itemize}
 \item \textbf{Must-know derivations} appear in full, exactly as you should write them in the exam.
 \item \textbf{Key-result boxes} from every other section give the results you quote.
-\item \textbf{Past-paper examples} (marked with their year) show every question type DU has set.
+\item \textbf{Past-paper examples} (marked with their year) show every question type set so far.
 \item \textbf{Concepts and strategy} at the end of each chapter tells you how to recognise and attack each question.
 \end{itemize}
 Learn this book first. When something here is unclear, or a reference says ``(full notes)'', open the same chapter of the full notes.

@@ -11,11 +11,11 @@ It works for any subject: physics, mathematics, chemistry, biology, computer sci
 - **Appendices**: every recent past paper solved as model answers, a "writing answers for full marks" guide, a formula/fact sheet.
 - **Proof of completeness**: a syllabus checklist, a content check of the PDF, independent re-derivation of every answer, a parallel line-by-line full-marks review, and mock papers (book, old-paper, unseen, cross-course "fusion") sat by weak notes-only test-takers and graded step by step. Every lost mark is classed as a notes gap (fix), a findability problem (fix) or a student slip.
 - **Exam Core**: a book about a third of the size, extracted automatically (must-know derivations in full, key-result boxes, every past-paper example, strategy sections, formula sheet).
-- A clean, roomy, print-friendly layout in three variants, chosen with one word in `main.tex`: **classic** (Times), **palatino** (Palatino) or **modern** (Times with sans-serif headings). All share the same sizes, spacing and boxes, so switching never breaks a book. Black and white, 12 pt.
+- A clean, roomy, print-friendly layout in three variants, chosen with one word in `main.tex`: **classic** (Times), **palatino** (Palatino) or **modern** (Times with sans-serif headings). They share spacing and boxes (palatino type is scaled to 0.92); rerun `gates.py` after switching. Black and white, 12 pt.
 - Every generated book carries a small "Made with exam-notes-builder by Soumyadip Karforma" line on its title page and in its PDF properties.
 
 ## Layouts (demo)
-Choose with one word in `main.tex`; the same book fits all three (tested on a 222-page book: 0 errors and no overfull boxes in each).
+Choose with one word in `main.tex`; a 222-page book was built in all three: 0 errors and no overfull box above 3 pt. The images show the sample chapter.
 
 **classic**: `\usepackage[classic]{ocwnotes}`
 
@@ -71,7 +71,7 @@ gemini extensions install https://github.com/soumyadipkarforma/exam-notes-builde
 Put this repository in your project and tell the agent: *"Read `skills/exam-notes-builder/SKILL.md` and follow its phases."* `AGENTS.md` points agents there automatically. A small model can follow it one chapter at a time.
 
 ## Small models
-The skill is written so that a small model can do the whole job: `reference/runbook.md` breaks it into numbered steps, each ending in a script check (`gates.py`, `syllabus_check.py`, `depth_audit.py`, `content_check.py`), and `templates/example_chapter.tex` shows exactly what a finished chapter looks like. The model writes content; the scripts decide whether it is done.
+The skill is written to be usable by small models (not benchmarked against larger ones): `reference/runbook.md` breaks it into numbered steps, each ending in a script check (`gates.py`, `syllabus_check.py`, `depth_audit.py`, `content_check.py`), and `templates/example_chapter.tex` shows exactly what a finished chapter looks like. The model writes content; the scripts decide whether it is done.
 
 ## Requirements
 - A TeX distribution with `latexmk`: TeX Live or MiKTeX (on MiKTeX without Perl, run `pdflatex` three times instead).

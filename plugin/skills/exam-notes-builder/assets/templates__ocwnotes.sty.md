@@ -9,7 +9,7 @@ Save as `templates/ocwnotes.sty`
 % italic running head, line spread 1.22, block paragraphs, light grey key boxes, B&W plots.
 % Use it unchanged for every book; never shrink text to make things fit.
 %
-% Layouts (choose one in main.tex; all share sizes, spacing, boxes and environments, so content never changes):
+% Layouts (choose one in main.tex; all share spacing, boxes and environments; palatino type is scaled to 0.92):
 %   \usepackage{ocwnotes}            classic  : Times text and maths (newtx), serif headings  [default]
 %   \usepackage[palatino]{ocwnotes}  palatino : Palatino text and maths (newpx), serif headings, warmer book look
 %   \usepackage[modern]{ocwnotes}    modern   : Times text and maths, sans-serif headings, ruled chapter openers
@@ -21,7 +21,7 @@ Save as `templates/ocwnotes.sty`
 \DeclareOption{modern}{\def\ocw@layout{modern}}
 \DeclareOption*{\PackageWarning{ocwnotes}{Unknown layout `\CurrentOption'; using classic}}
 \ProcessOptions\relax
-% works with pdfLaTeX, XeLaTeX and LuaLaTeX
+% tested with pdfLaTeX
 \def\ocw@iflayout#1{\def\ocw@tmp{#1}\ifx\ocw@tmp\ocw@layout\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi}
 
 % ---------- page and type ----------
@@ -30,7 +30,7 @@ Save as `templates/ocwnotes.sty`
 \RequirePackage{amsmath,amsthm,mathtools}
 \ocw@iflayout{palatino}
   {\RequirePackage[scaled=0.92]{newpxtext}\RequirePackage[scaled=0.92]{newpxmath}}   % Palatino, scaled to Times widths
-  % (Palatino is ~8% wider with a taller x-height; at 0.92 it reads as large as Times and a book written in one layout fits in all three)
+  % (Palatino is ~8% wider with a taller x-height; at 0.92 lines are about as wide as Times, so a book usually fits in all three: rerun gates.py after switching)
   {\RequirePackage{newtxtext}\RequirePackage[varvw]{newtxmath}}   % Times text and maths (provides \mathbb, \oint)
 \RequirePackage{bm,cancel}
 \RequirePackage[final]{microtype}

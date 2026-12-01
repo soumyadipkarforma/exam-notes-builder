@@ -3,26 +3,20 @@
 Save as `templates/example_chapter.tex`
 
 ````latex
-% EXAMPLE CHAPTER (shape to copy, not content). A finished chapter from a real course:
-% University of Delhi GE-1(i) Fundamentals of Calculus, chapter on limits, continuity and differentiability.
-% Notice: intro listing past questions -> per topic: intuition, definition, theorem + proof, figure, keybox,
+% SAMPLE CHAPTER (shape to copy, not content). Papers A to D are placeholder tags; in a real book use the tag printed on the paper.
+% Order: intro listing past questions -> per topic: intuition, definition, theorem + proof, figure, keybox,
 % tipbox, direct / past-paper / twisted examples -> Concepts and strategy -> problems with answers.
-% 
-ef{ch:pre}, 
-ef{sec:pre-*} etc. point to other chapters of that book and are undefined here.
 
 \chapter{Limits, Continuity and Differentiability}\label{ch:lim}
 
 Question 1 of every paper opens with this chapter. In four papers it has been asked as
 \begin{itemize}
-\item \textbf{show that a limit does not exist} by finding unequal one-sided limits: $\frac{e^{1/x}-e^{-1/x}}{e^{1/x}+e^{-1/x}}$ (DU 1264), $\frac{e^{1/x}-1}{e^{1/x}+1}$ (DU 2414), $\frac{x-|x|}{x}$ (DU 12910);
-\item \textbf{evaluate a limit}: $x^2\sin\frac1{x^2}$ and $\frac{3\sin^{-1}x}{4x}$ (DU 3553), $\frac{x-1}{\sqrt x-1}$ (DU 12910);
-\item \textbf{examine the continuity of a piecewise function} at its joining points and classify each discontinuity (DU 1264, DU 2414, DU 12910);
-\item \textbf{examine continuity and differentiability at $0$} of $x^2\cos\frac1x$ (DU 3553) and of $x\,\frac{e^{1/x}-e^{-1/x}}{e^{1/x}+e^{-1/x}}$ (DU 12910).
+\item \textbf{show that a limit does not exist} by finding unequal one-sided limits: $\frac{e^{1/x}-e^{-1/x}}{e^{1/x}+e^{-1/x}}$ (Paper A), $\frac{e^{1/x}-1}{e^{1/x}+1}$ (Paper B), $\frac{x-|x|}{x}$ (Paper D);
+\item \textbf{evaluate a limit}: $x^2\sin\frac1{x^2}$ and $\frac{3\sin^{-1}x}{4x}$ (Paper C), $\frac{x-1}{\sqrt x-1}$ (Paper D);
+\item \textbf{examine the continuity of a piecewise function} at its joining points and classify each discontinuity (Paper A, Paper B, Paper D);
+\item \textbf{examine continuity and differentiability at $0$} of $x^2\cos\frac1x$ (Paper C) and of $x\,\frac{e^{1/x}-e^{-1/x}}{e^{1/x}+e^{-1/x}}$ (Paper D).
 \end{itemize}
 These are the easiest 7.5 marks in the paper, but they are also the ones where a strict examiner deducts for missing words: ``left-hand limit'', ``right-hand limit'', ``since they are unequal, the limit does not exist'', ``$f(a)$ is defined and equals the limit''. This chapter gives the definitions in the exact form the examiner expects, the tools (one-sided limits, the squeeze theorem, standard limits), and model answers to every past question.
-
-The background you need is in Chapter~\ref{ch:pre}: absolute value (\S\ref{sec:pre-num}), the limits of $e^{1/x}$ (\S\ref{sec:pre-exp}) and the standard limits (\S\ref{sec:pre-calc}).
 
 \section{The idea of a limit}\label{sec:lim-idea}
 
@@ -84,7 +78,7 @@ Let $\varepsilon>0$. We have $|x^2-9|=|x-3|\,|x+3|$. The factor $|x+3|$ is not c
 \end{solution}
 
 \begin{tipbox}
-The DU papers so far have not asked for an $\varepsilon$--$\delta$ proof, but the syllabus includes the definition, and ``define the limit of a function'' is a natural 2-mark start to a part. Write it exactly as in the definition above, including ``$0<|x-a|<\delta$''.
+The sample papers have not asked for an $\varepsilon$--$\delta$ proof, but the syllabus includes the definition, and ``define the limit of a function'' is a natural 2-mark start to a part. Write it exactly as in the definition above, including ``$0<|x-a|<\delta$''.
 \end{tipbox}
 
 \section{One-sided limits}\label{sec:lim-onesided}
@@ -107,7 +101,7 @@ So to \textbf{show that a limit does not exist}, show that one of the one-sided 
 
 \subsection{The three past-paper ``does not exist'' questions}
 
-\begin{example}[DU 2414 Q1(a)(i)]
+\begin{example}[Paper B Q1(a)(i)]
 Establish that $\displaystyle\lim_{x\to0}\frac{e^{1/x}-1}{e^{1/x}+1}$ does not exist.
 \end{example}
 \begin{solution}
@@ -125,7 +119,7 @@ Since $\text{RHL}=1\ne-1=\text{LHL}$, $\lim_{x\to0}f(x)$ does not exist.
 \end{solution}
 Notice the method. On the side where $e^{1/x}$ blows up, divide by $e^{1/x}$ so that every term either stays finite or goes to $0$; on the other side substitute $e^{1/x}\to0$ directly. You must \emph{not} write $\frac{\infty-1}{\infty+1}=1$: $\frac\infty\infty$ is not a number, and the examiner deducts for it.
 
-\begin{example}[DU 1264 Q1(a)(i)]
+\begin{example}[Paper A Q1(a)(i)]
 Establish that $\displaystyle\lim_{x\to0}\frac{e^{1/x}-e^{-1/x}}{e^{1/x}+e^{-1/x}}$ does not exist.
 \end{example}
 \begin{solution}
@@ -141,9 +135,9 @@ Let $f(x)=\dfrac{e^{1/x}-e^{-1/x}}{e^{1/x}+e^{-1/x}}$, $x\ne0$.
 \]
 $\text{RHL}\ne\text{LHL}$, hence the limit does not exist.
 \end{solution}
-(The function is $\tanh\frac1x$, \S\ref{sec:pre-exp}; its graph jumps from $-1$ to $1$ across $x=0$.)
+(The function is $\tanh\frac1x$; its graph jumps from $-1$ to $1$ across $x=0$.)
 
-\begin{example}[DU 12910 Q1(a)(i)]
+\begin{example}[Paper D Q1(a)(i)]
 Show that $\displaystyle\lim_{x\to0}\frac{x-|x|}{x}$ does not exist.
 \end{example}
 \begin{solution}
@@ -181,11 +175,11 @@ When direct substitution gives $\frac00$, the formula must be changed before sub
 \begin{enumerate}
 \item \textbf{Factorise and cancel.} $\displaystyle\lim_{x\to2}\frac{x^3-8}{x^2-4}=\lim_{x\to2}\frac{(x-2)(x^2+2x+4)}{(x-2)(x+2)}=\frac{12}{4}=3$. (Cancelling is allowed because the limit never uses $x=2$.)
 \item \textbf{Rationalise} (multiply by the conjugate).
-\item \textbf{Reduce to a standard limit} ($\frac{\sin x}{x}\to1$ and its relatives, \S\ref{sec:pre-calc}).
+\item \textbf{Reduce to a standard limit} ($\frac{\sin x}{x}\to1$ and its relatives).
 \end{enumerate}
-L'Hospital's rule (Chapter~\ref{ch:tay}) is a fourth tool, but in Q1 the examiner expects the elementary methods.
+L'Hospital's rule is a fourth tool, but in Q1 the examiner expects the elementary methods.
 
-\begin{example}[DU 12910 Q1(a)(ii)]
+\begin{example}[Paper D Q1(a)(ii)]
 Evaluate $\displaystyle\lim_{x\to1}\frac{x-1}{\sqrt x-1}$.
 \end{example}
 \begin{solution}
@@ -197,7 +191,7 @@ Hence $\displaystyle\lim_{x\to1}\frac{x-1}{\sqrt x-1}=\lim_{x\to1}(\sqrt x+1)=2$
 (Alternatively, $x-1=(\sqrt x-1)(\sqrt x+1)$ is a difference of squares.)
 \end{solution}
 
-\begin{example}[DU 3553 Q1(a)(ii)]
+\begin{example}[Paper C Q1(a)(ii)]
 Evaluate $\displaystyle\lim_{x\to0}\frac{3\sin^{-1}x}{4x}$.
 \end{example}
 \begin{solution}
@@ -230,7 +224,7 @@ The most common use: \emph{a quantity tending to $0$, times a bounded quantity, 
 {\small The solid curve $y=x^2\sin\frac1{x^2}$ oscillates ever faster near $0$ but stays between the dashed parabolas $y=\pm x^2$, so it is forced to $0$.}
 \end{center}
 
-\begin{example}[DU 3553 Q1(a)(i)]
+\begin{example}[Paper C Q1(a)(i)]
 Evaluate $\displaystyle\lim_{x\to0}x^2\sin\frac{1}{x^2}$.
 \end{example}
 \begin{solution}
@@ -250,7 +244,7 @@ $1-\cos4x=2\sin^22x$, so $\dfrac{1-\cos4x}{x^2}=2\cdot\left(\dfrac{\sin2x}{2x}\r
 \end{solution}
 
 \subsection{Limits involving infinity}
-$\lim_{x\to\infty}f(x)=L$ means $f(x)$ is within $\varepsilon$ of $L$ for all sufficiently large $x$; $\lim_{x\to a}f(x)=\infty$ means $f(x)$ exceeds any given number for $x$ close enough to $a$. These are used for asymptotes in Chapter~\ref{ch:cur}. For a rational function as $x\to\pm\infty$, divide numerator and denominator by the highest power of $x$ in the denominator:
+$\lim_{x\to\infty}f(x)=L$ means $f(x)$ is within $\varepsilon$ of $L$ for all sufficiently large $x$; $\lim_{x\to a}f(x)=\infty$ means $f(x)$ exceeds any given number for $x$ close enough to $a$. These are used for asymptotes. For a rational function as $x\to\pm\infty$, divide numerator and denominator by the highest power of $x$ in the denominator:
 \[
 \lim_{x\to\infty}\frac{3x^2+1}{2x^2-x}=\lim_{x\to\infty}\frac{3+1/x^2}{2-1/x}=\frac32,\qquad \lim_{x\to\infty}\frac{x+1}{x^2+3}=\lim_{x\to\infty}\frac{1/x+1/x^2}{1+3/x^2}=0 .
 \]
@@ -325,7 +319,7 @@ Every piecewise question is answered in the same four steps:
 \item Conclude: continuous, or discontinuous with its type.
 \end{enumerate}
 
-\begin{example}[DU 12910 Q1(b)]
+\begin{example}[Paper D Q1(b)]
 Examine the continuity at $x=1$ and $x=2$ of
 \[
 f(x)=\begin{cases}2x,&0\le x\le1\\ 2-x,&1<x\le2\\ x^2-2x,&x>2\end{cases}
@@ -351,7 +345,7 @@ $\text{LHL}=2\ne1=\text{RHL}$. Both one-sided limits exist but are unequal, so $
 $\text{LHL}=\text{RHL}=f(2)=0$, so $f$ is continuous at $x=2$.
 \end{solution}
 
-\begin{example}[DU 1264 Q1(a)(ii)]
+\begin{example}[Paper A Q1(a)(ii)]
 Examine the continuity of
 \[
 g(x)=\begin{cases}-x^2,&x\le0\\ 5x-4,&0<x\le1\\ 4x^2-3x,&1<x<2\\ 3x+4,&x\ge2\end{cases}
@@ -373,7 +367,7 @@ $\text{LHL}=\text{RHL}=g(2)$: $g$ is \textbf{continuous} at $2$.
 So $g$ is continuous everywhere except at $x=0$, where it has a jump discontinuity.
 \end{solution}
 
-\begin{example}[DU 2414 Q1(a)(ii)]
+\begin{example}[Paper B Q1(a)(ii)]
 Examine the continuity of
 \[
 f(x)=\begin{cases}0,&x=0,\ \tfrac12\\ \tfrac12-x,&0<x<\tfrac12\\ 4x^2-1,&\tfrac12<x<\tfrac34\\ 1-x^2,&\tfrac34\le x\le1\end{cases}
@@ -472,7 +466,7 @@ So in a question that asks for both, check continuity first. If $f$ is discontin
 
 \subsection{The past-paper questions}
 
-\begin{example}[DU 3553 Q1(b)]
+\begin{example}[Paper C Q1(b)]
 Examine the continuity and differentiability of
 $f(x)=\begin{cases}x^2\cos\dfrac1x,&x\ne0\\ 0,&x=0.\end{cases}$
 \end{example}
@@ -495,7 +489,7 @@ again by squeezing ($-|h|\le h\cos\frac1h\le|h|$). The limit is the same from bo
 Although $f'$ exists everywhere, $f'$ is \emph{not continuous} at $0$: $f'(x)=2x\cos\frac1x+\sin\frac1x$ and $\sin\frac1x$ has no limit as $x\to0$. This makes a good extra line in an answer (``$f$ is differentiable but not continuously differentiable at $0$'').
 \end{remark}
 
-\begin{example}[DU 12910 Q1(c)]
+\begin{example}[Paper D Q1(c)]
 Discuss the differentiability at $x=0$ of $f(x)=x\,\dfrac{e^{1/x}-e^{-1/x}}{e^{1/x}+e^{-1/x}}$, $x\ne0$, and $f(0)=0$.
 \end{example}
 \begin{solution}

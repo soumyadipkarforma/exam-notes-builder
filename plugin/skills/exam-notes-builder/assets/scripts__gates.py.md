@@ -15,13 +15,14 @@ Then reads the .log and checks:
   2. undefined         (references, citations, macros) must be 0
   3. overfull boxes    wider than --max-overfull pt     must be 0
 Each problem is printed with the source file and line LaTeX reports, plus a hint.
-Exit code 0 when every gate passes, 1 otherwise. Works on Windows, macOS and Linux.
+Exit code 0 when every gate passes, 1 otherwise. Standard library only; tested on Windows with MiKTeX.
 """
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HINTS = [
     (r"Unicode character .*U\+000[0-9A-F]\)|Text line contains an invalid character", "An invisible control character in the source: a shell turned a backslash sequence (\\v, \\f, \\t, \\b) into one. Retype the macro with a file-editing tool or a Python script, never through sed/echo/heredoc."),
@@ -55,9 +56,12 @@ def run(cmd, cwd):
 
 def build(tex):
     d, name = os.path.dirname(os.path.abspath(tex)), os.path.basename(tex)
+    log = os.path.join(d, name[:-4] + ".log")
+    if os.path.exists(log):
+        os.remove(log)  # an old log must never be mistaken for this build
     if shutil.which("latexmk"):
-        rc = run(["latexmk", "-pdf", "-interaction=nonstopmode", name], d)
-        if rc is not None and os.path.exists(os.path.join(d, name[:-4] + ".log")):
+        rc = run(["latexmk", "-g", "-pdf", "-interaction=nonstopmode", name], d)
+        if rc is not None and os.path.exists(log):
             return
     if not shutil.which("pdflatex"):
         sys.exit("FAIL: neither latexmk nor pdflatex found. Install a TeX distribution (Phase S of SKILL.md).")
@@ -119,6 +123,17 @@ def selftest():
     assert u == [("c1_intro.tex", "40", "Reference `ch:x' undefined")], u
     assert o == [("c1_intro.tex", "77", "Overfull by 13.2pt")], o
     assert "backslash" in hint("Undefined control sequence.")
+    global run
+    real, d = run, tempfile.mkdtemp()
+    old = os.path.join(d, "main.log")
+    open(old, "w").close()
+    run = lambda cmd, cwd: 1  # every compiler fails without writing a log
+    try:
+        build(os.path.join(d, "main.tex"))
+        assert not os.path.exists(old), "stale log survived"
+    finally:
+        run = real
+        shutil.rmtree(d)
     print("selftest ok")
 
 
@@ -146,6 +161,9 @@ def main(argv):
         sys.exit("FAIL: no log file %s (the build did not run)" % logf)
     log = open(logf, encoding="latin-1").read()
     ok = report(*parse(log, mo), mo)
+    if "Output written on" not in log:
+        print("FAIL no PDF was written by this build (is the PDF open in a viewer?)")
+        ok = False
     d = os.path.dirname(os.path.abspath(tex))
     left = [f for f in sorted(os.listdir(d)) if f.endswith(".tex") and
             re.search(r"<<[^>]*>>|To be written", open(os.path.join(d, f), encoding="utf-8", errors="replace").read())]

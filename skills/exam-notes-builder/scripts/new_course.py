@@ -12,12 +12,13 @@ Creates (never overwrites an existing non-empty folder):
   sources/books/, sources/papers/, sources/papers.md, sources/census.md.
 Then run:  python gates.py <course_dir>   (an empty book must already build).
 Layouts: classic (Times, default), palatino (Palatino), modern (Times, sans-serif headings); all share the
-same sizes, spacing and boxes, so the layout can be changed later by editing one word in main.tex.
+same spacing and boxes (palatino is scaled to 0.92), so the layout can be changed later by editing one word in main.tex.
 
 Part of exam-notes-builder by Soumyadip Karforma (https://github.com/soumyadipkarforma/exam-notes-builder).
 """
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -125,6 +126,8 @@ def selftest():
     for f in ("ocwnotes.sty", "PROGRESS.md", "COVERAGE.md", "core.txt", "syllabus_checklist.tsv", "cA_pyq.tex"):
         assert os.path.exists(os.path.join(d, f)), f
     shutil.rmtree(os.path.dirname(d))
+    r = subprocess.run([sys.executable, os.path.abspath(__file__), "-h"], stderr=subprocess.DEVNULL)
+    assert r.returncode != 0 and not os.path.exists("-h"), "-h must print help, not create a course"
     print("selftest ok")
 
 
@@ -132,7 +135,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if "--selftest" in a:
         selftest()
-    elif not a or a[0].startswith("--"):
+    elif not a or a[0].startswith("-"):
         sys.exit(__doc__)
     else:
         chs = []

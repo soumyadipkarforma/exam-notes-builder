@@ -13,6 +13,8 @@ import re, subprocess, sys, os
 
 
 def plain(s):
+    s = re.sub(r"\\texorpdfstring\{(\$[^$]*\$)\}\{[^{}]*\}", r" \1 ", s)  # only the typeset argument is printed
+    s = re.sub(r"\\c(?: |\{)c\}?", "", s)  # c-cedilla
     s = re.sub(r"\\(ref|eqref|label|cite|pageref)\{[^}]*\}", " ", s)  # cross-refs print as numbers
     s = re.sub(r"\\[\^'\"`~]\{?[A-Za-z]\}?|[^\x00-\x7f]", "", s)  # accented letters: drop on both sides (H\^opital vs Hôpital)
     s = re.sub(r"\b(sin|cos|tan|cot|sec|csc|sinh|cosh|tanh|log|exp|ln)\b", " ", s)  # maths names print as text in PDF

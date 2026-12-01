@@ -1,6 +1,6 @@
 {
   "name": "exam-notes-builder",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Build complete, examiner-proof exam notes (LaTeX to PDF) for any course from a syllabus, textbooks and past papers, with mock exams, a visual page check and a short Exam Core.",
   "contextFileName": "GEMINI.md"
 }

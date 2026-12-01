@@ -49,7 +49,7 @@ Read `reference/style-rules.md` once per session and `templates/example_chapter.
 | keybox | The result to memorise, tagged with the papers that asked it. | Is the result exactly what the derivation ended with? |
 | tipbox | The trap or the wording that earns/loses marks. | Is it specific (not "be careful")? |
 | Example 1 direct | Straight use of the result. | Final answer stated in a sentence? |
-| Example 2 past paper | **Every** past question of this type, verbatim, tagged (`DU 1264 Q3(a)`). | Is the text identical to `papers.md`? |
+| Example 2 past paper | **Every** past question of this type, verbatim, tagged (`2024 Q3(a)`). | Is the text identical to `papers.md`? |
 | Example 3 twisted | A variant an examiner could set next (changed numbers, reversed question, combined idea). | Is it labelled practice/twisted, not a fake past paper? |
 
 Worked solution format (always):

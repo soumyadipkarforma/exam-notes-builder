@@ -10,11 +10,11 @@ description: Build complete, examiner-proof exam notes for any course or subject
 
 Works for any subject. The examples in the reference files come from a physics course; `reference/subject-adaptation.md` maps every rule to mathematics, chemistry, biology, computer science, engineering, economics, law, history and languages (what a "derivation", a "figure" or a "numerical" becomes).
 
-**Layout is fixed.** Every book uses `templates/ocwnotes.sty` unchanged (pick one of its three layouts in `main.tex`: `\usepackage[classic]{ocwnotes}` Times, `[palatino]` Palatino, `[modern]` Times with sans-serif headings; ask the user which they prefer at intake, default classic; all three have identical sizes, spacing and boxes) and starts from `templates/main.tex` (`\setcourse`, `\notestitle`, `\include` per chapter): 12 pt Times (newtx), "Chapter N" openers, roomy spacing, light grey `keybox`/`tipbox`/`psetbox`, indented `solution`, black-and-white figures at `0.8\linewidth`. Do not design a new layout, change fonts or sizes, or shrink text to fit; copy the `.sty` next to `main.tex` and change only content.
+**Layout is fixed.** Every book uses `templates/ocwnotes.sty` unchanged (pick one of its three layouts in `main.tex`: `\usepackage[classic]{ocwnotes}` Times, `[palatino]` Palatino, `[modern]` Times with sans-serif headings; ask the user which they prefer at intake, default classic; all three share spacing and boxes; palatino type is scaled to 0.92, so rerun `gates.py` after switching) and starts from `templates/main.tex` (`\setcourse`, `\notestitle`, `\include` per chapter): 12 pt Times (newtx), "Chapter N" openers, roomy spacing, light grey `keybox`/`tipbox`/`psetbox`, indented `solution`, black-and-white figures at `0.8\linewidth`. Do not design a new layout, change fonts or sizes, or shrink text to fit; copy the `.sty` next to `main.tex` and change only content.
 
-**Small or fast model? Follow `reference/runbook.md`**: the same job as numbered steps, each with the command that proves it worked. The scripts do the checking (`scripts/gates.py` turns the LaTeX log into PASS/FAIL lines with fix hints; `scripts/new_course.py` creates every starting file), so a careful small model that follows the runbook and obeys the scripts produces the same book as a large one. Any model: start a course with `new_course.py`, check every build with `gates.py`.
+**Small or fast model? Follow `reference/runbook.md`**: the same job as numbered steps, each with the command that proves it worked. The scripts do the checking (`scripts/gates.py` turns the LaTeX log into PASS/FAIL lines with fix hints; `scripts/new_course.py` creates every starting file). This lowers the demands on the model; it has not been benchmarked against larger models. Any model: start a course with `new_course.py`, check every build with `gates.py`.
 
-All scripts are plain Python 3 and run the same on Windows, macOS and Linux (only `run_all.sh` needs a bash shell: Git Bash or WSL on Windows).
+All scripts are plain Python 3 with no platform-specific code; they have been tested on Windows (only `run_all.sh` needs a bash shell: Git Bash or WSL on Windows).
 
 Work in phases, in order, starting with Phase S (tools). Each phase ends in a **gate**; do not start the next phase until the gate passes. Keep `PROGRESS.md` in the course folder: one line per phase with status, date, and what is left.
 
@@ -22,7 +22,7 @@ Work in phases, in order, starting with Phase S (tools). Each phase ends in a **
 | Path | Use |
 |---|---|
 | `reference/runbook.md` | **The whole job as numbered steps with checks and recovery. Small models: follow this instead of improvising.** |
-| `templates/example_chapter.tex` | A finished chapter from a real course: copy its shape (order, boxes, depth), not its content. |
+| `templates/example_chapter.tex` | A finished sample chapter: copy its shape (order, boxes, depth), not its content. |
 | `scripts/new_course.py` | Creates a course folder with main.tex, layout, chapter stubs, PROGRESS.md, COVERAGE.md and config files. |
 | `scripts/gates.py` | Builds the book and checks the gates: errors, undefined references, overfull boxes, leftover placeholders; prints the file, line and a fix hint for each. |
 | `reference/subject-adaptation.md` | How the method maps to your subject. Read first if the course is not physics. |
